@@ -1,14 +1,14 @@
-full:
-	docker buildx build -f Dockerfile.full -t dhrp/tools -t dhrp/tools:full --load .
-
 slim:
-	docker buildx build -t dhrp/tools:slim --load .
+	docker buildx build --target slim -t dhrp/tools:slim --load .
 
-publish-full:
-	docker buildx build -f Dockerfile.full -t dhrp/tools -t dhrp/tools:full --platform=linux/amd64,linux/arm64 --push .
+full:
+	docker buildx build --target full -t dhrp/tools -t dhrp/tools:full --load .
 
 publish-slim:
-	docker buildx build -t dhrp/tools:slim --platform=linux/amd64,linux/arm64 --push .
+	docker buildx build --target slim -t dhrp/tools:slim --platform=linux/amd64,linux/arm64 --push .
+
+publish-full:
+	docker buildx build --target full -t dhrp/tools -t dhrp/tools:full --platform=linux/amd64,linux/arm64 --push .
 
 publish: publish-slim publish-full
 
